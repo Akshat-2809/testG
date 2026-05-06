@@ -1,26 +1,16 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import Navbar from "@/components/LandingPage/navbar";
-
 
 export const metadata: Metadata = {
   title: "GlossiGo Detailing™ | Premium Car Care Studio",
   description:
-    "GlossiGo Detailing is a premium car care studio offering exterior wash, paint correction, ceramic coating, PPF, and interior detailing services.",
-  keywords: [
-    "car detailing",
-    "paint correction",
-    "ceramic coating",
-    "PPF",
-    "car care",
-    "premium detailing",
-    "GlossiGo",
-  ],
-  openGraph: {
-    title: "GlossiGo Detailing™",
-    description: "Where Perfection Meets the Road",
-    type: "website",
-  },
+    "GlossiGo Detailing is a premium car care studio offering exterior wash, paint correction, ceramic coating, PPF, and interior detailing services",
+  manifest: "/manifest.json",
+};
+
+export const viewport: Viewport = {
+  themeColor: "#000000",
 };
 
 export default function RootLayout({
@@ -31,7 +21,6 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
-        {/* Subtle noise texture over the whole site */}
         <div className="noise" aria-hidden="true" />
         <Navbar />
         {children}
